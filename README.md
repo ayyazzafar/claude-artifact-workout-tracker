@@ -4,9 +4,21 @@ A dumbbell workout plan and live workout tracker that runs as a [Claude](https:/
 
 > Unofficial community project, not affiliated with Anthropic. It runs only as a claude.ai artifact, so changes to the artifact runtime can break it.
 
+### Phone
+
 | Plan | Set | Rest | Done |
 |---|---|---|---|
 | ![Plan](docs/screenshots/1-plan.jpg) | ![Set](docs/screenshots/2-set.jpg) | ![Rest](docs/screenshots/3-rest.jpg) | ![Done](docs/screenshots/4-done.jpg) |
+
+### Desktop
+
+| Plan | Set |
+|---|---|
+| ![Plan on desktop](docs/screenshots/desktop-1-plan.jpg) | ![Set on desktop](docs/screenshots/desktop-2-set.jpg) |
+| **Rest** | **Done** |
+| ![Rest on desktop](docs/screenshots/desktop-3-rest.jpg) | ![Done on desktop](docs/screenshots/desktop-4-done.jpg) |
+
+Screenshots use the sample plan in `plan.example.json`.
 
 ## What it does
 

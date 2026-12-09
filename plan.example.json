@@ -1,0 +1,178 @@
+{
+ "title": "Full-Body Dumbbell Plan",
+ "subtitle": "Dumbbells only, about 35 minutes. Warm-up, 3 supersets, plank.",
+ "pageTitle": "Workout Tracker",
+ "storageKey": "cawt-workout-v1",
+ "everyNDays": 2,
+ "rounds": 3,
+ "dumbbells": [
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24
+ ],
+ "rules": [
+  {
+   "label": "Form first",
+   "text": "stop a set when form breaks"
+  },
+  {
+   "label": "Pain",
+   "text": "sharp pain means stop that exercise today"
+  }
+ ],
+ "footNote": "No fixed weekdays: the plan repeats every other day from your last workout. Progress rule: hit the top reps on all sets, then go up one dumbbell next time.",
+ "warmupLabel": "Warm-up · about 7 min",
+ "warmup": [
+  {
+   "id": "bike",
+   "name": "Easy cardio",
+   "dose": "5 min",
+   "sec": 300,
+   "cue": "Bike, brisk walk or march on the spot. You can still talk."
+  },
+  {
+   "id": "circles",
+   "name": "Arm circles",
+   "dose": "20 s each way",
+   "sec": 40,
+   "cue": "Forward, then backward. Small to big."
+  },
+  {
+   "id": "hinge",
+   "name": "Hip hinges",
+   "dose": "× 10",
+   "reps": 10,
+   "cue": "Hands on hips, push the hips back, flat back."
+  }
+ ],
+ "supersets": [
+  {
+   "id": "A",
+   "name": "Superset A · legs + back",
+   "rest": 90,
+   "exercises": [
+    {
+     "id": "goblet",
+     "name": "Goblet Squat",
+     "dose": "3 × 8-12",
+     "lo": 8,
+     "hi": 12,
+     "kg": 10,
+     "dumbbells": 1,
+     "tag": "Legs",
+     "pts": [
+      "One dumbbell held at the chest, chest up.",
+      "Sit down between your heels, knees over toes."
+     ]
+    },
+    {
+     "id": "row",
+     "name": "Single-Arm Row",
+     "dose": "3 × 8-12 / side",
+     "lo": 8,
+     "hi": 12,
+     "kg": 10,
+     "dumbbells": 1,
+     "perSide": true,
+     "tag": "Back",
+     "pts": [
+      "One hand and knee on a bench, pull to the hip.",
+      "Do both sides, then log the reps per side."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Superset B · hamstrings + chest",
+   "rest": 90,
+   "exercises": [
+    {
+     "id": "rdl",
+     "name": "Romanian Deadlift",
+     "dose": "3 × 8-12",
+     "lo": 8,
+     "hi": 12,
+     "kg": 10,
+     "tag": "Hamstrings, glutes",
+     "pts": [
+      "Neutral neck, flat back.",
+      "Dumbbells close to your legs, stop just below the knee."
+     ]
+    },
+    {
+     "id": "press",
+     "name": "Dumbbell Bench Press",
+     "dose": "3 × 8-12",
+     "lo": 8,
+     "hi": 12,
+     "kg": 10,
+     "tag": "Chest, triceps",
+     "pts": [
+      "Feet flat, shoulder blades pulled back.",
+      "Lower with control, press up."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Superset C · arms",
+   "rest": 75,
+   "exercises": [
+    {
+     "id": "curl",
+     "name": "Dumbbell Curl",
+     "dose": "3 × 10-12",
+     "lo": 10,
+     "hi": 12,
+     "kg": 8,
+     "tag": "Biceps",
+     "pts": [
+      "Elbows pinned to your sides, no swinging.",
+      "Lower slowly, about 2 seconds."
+     ]
+    },
+    {
+     "id": "skull",
+     "name": "Skull Crusher",
+     "dose": "3 × 10-12",
+     "lo": 10,
+     "hi": 12,
+     "kg": 5,
+     "tag": "Triceps",
+     "pts": [
+      "Lie on a bench, palms facing in.",
+      "Bend only at the elbows, press back up."
+     ]
+    }
+   ]
+  }
+ ],
+ "finisher": {
+  "id": "plank",
+  "name": "Plank",
+  "dose": "2 × 45 s",
+  "sec": 45,
+  "sets": 2,
+  "rest": 30,
+  "tag": "Core finisher",
+  "pts": [
+   "Straight line from head to heels.",
+   "Skip it on a tight day."
+  ]
+ },
+ "goal": "Build muscle with short home workouts, three or four times a week.",
+ "instructions": "Answer in short, plain words for reading on a phone: the answer first, then up to 3 bullet points, then one next step.",
+ "restNote": "Breathe, sip water. The screen moves on by itself.",
+ "doneNote": "Have some protein within an hour."
+}

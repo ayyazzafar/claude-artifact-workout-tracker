@@ -1,0 +1,4 @@
+# Built pages and your own plan stay out of the repo
+out/
+plan.json
+.DS_Store

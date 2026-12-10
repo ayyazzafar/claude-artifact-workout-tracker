@@ -182,7 +182,7 @@ const row=x=>{const sg=suggest(x.id);return `<details class="item" data-id="${x.
 function renderList(){const open=[...document.querySelectorAll("#list details[open]")].map(d=>d.dataset.id);
  $("#list").innerHTML=`<h3 class="ssh">${esc(PLAN.warmupLabel||"Warm-up")}</h3>`+WARM.map(row).join("")+MAIN.map((x,i)=>(x.ss!==(MAIN[i-1]||{}).ss?`<h3 class="ssh">${esc(x.ss?SS[x.ss].name+" · rest "+SS[x.ss].rest+" s":"Finisher")}</h3>`:"")+row(x)).join("");
  open.forEach(id=>{const d=document.querySelector(`#list details[data-id="${id}"]`);if(d)d.open=true;});renderQA();}
-function renderHist(){const h=$("#hist");if(!sessions.length)return;
+function renderHist(){const h=$("#hist");{const seen=new Set();sessions=sessions.filter(x=>{const k=x.id||x.startedAt;if(seen.has(k))return false;seen.add(k);return true;});}if(!sessions.length)return;
  h.innerHTML=sessions.slice(0,6).map(s=>{const d=new Date(s.startedAt),sets=(s.sets||[]).filter(x=>EX[x.ex]&&EX[x.ex].hi).length,mins=s.finishedAt?Math.round((new Date(s.finishedAt)-d)/60000):null;
   return `<div class="hrow"><b>${esc(d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))}</b><span>${sets} sets${mins!=null?" · "+mins+" min":""}${s.done?"":" · unfinished"}</span></div>`}).join("");}
 
@@ -291,7 +291,7 @@ function renderDone(){const lifts=W.sets.filter(s=>s.kg!=null),mins=Math.round((
  $("#woMain").innerHTML=`<div class="kick">Done</div><div class="wname">Workout complete</div><div class="sum"><div class="tile"><b>${mins}</b>minutes</div><div class="tile"><b>${lifts.length}</b>sets</div><div class="tile"><b>${Math.round(vol)}</b>kg moved</div></div>${tips.length?`<div class="upnext"><div class="lbl">Move up next time</div><ul class="tips">${tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:`<div class="note">Keep the same weights next time and aim for one more rep.</div>`}${PLAN.doneNote?`<div class="note">${esc(PLAN.doneNote)}</div>`:""}`;
  $("#woFoot").innerHTML=`<button class="ghost" id="discB" type="button">Don't save</button><button class="done" id="saveB" type="button">Save &amp; close</button>`;
  twoTap($("#discB"),"Don't save",async()=>{await discard();closeWO();renderWeek();renderHist();renderList();});
- $("#saveB").onclick=async()=>{$("#saveB").disabled=true;$("#saveB").textContent="Saving…";await saveRemote(true);await sendSummary(mins,lifts,vol,tips);W.finished=true;sessions.unshift({startedAt:W.startedAt,finishedAt:new Date().toISOString(),done:true,sets:W.sets});store.clear();W=null;closeWO();$("#startBtn").textContent="Start workout";renderHist();renderWeek();renderList();};}
+ $("#saveB").onclick=async()=>{$("#saveB").disabled=true;$("#saveB").textContent="Saving…";await saveRemote(true);await sendSummary(mins,lifts,vol,tips);W.finished=true;if(!sessions.some(x=>x.id===W.id))sessions.unshift({id:W.id,startedAt:W.startedAt,finishedAt:new Date().toISOString(),done:true,sets:W.sets});store.clear();W=null;closeWO();$("#startBtn").textContent="Start workout";renderHist();renderWeek();renderList();};}
 
 /* start over: discard the current workout, nothing saved */
 async function discard(){const id=W?W.id:(store.get()||{}).id;clearInterval(timer);store.clear();
